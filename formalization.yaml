@@ -1,0 +1,234 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Positive correlation of bond energies in the O(N) model on finite simple graphs"
+  description: >-
+    A Lean 4 and Mathlib proof, for finite simple graphs, of four results on Griffiths' second
+    inequality for scalar products of spins in the O(N) model: whether the bond energies
+    s_e = σ_x · σ_y of two distinct edges are positively correlated, open in general for N ≥ 3.
+    For every N ≥ 2, on every finite simple graph whose blocks are cycles or single edges, with
+    couplings J ≥ 0, Cov(s_e, s_f) ≥ 0 for any two distinct edges, strictly when they lie on a
+    common cycle whose couplings are all positive (Theorem 1.1 of the formalized paper). At
+    N = 4, on every finite simple graph with couplings J ≥ 0, Cov(s_e, s_f) ≥ 0 for distinct
+    edges e and f that share a vertex or form a 2-edge cut (Theorem 1.2(b)). At a 2-edge cut,
+    with couplings J ≥ 0, at N = 3 as in the paper and also for every N ≥ 2, the law of the
+    common label is nonnegative and Cov(s_e, s_f) ≥ 0, strictly when J_e, J_f > 0 and the edges e and f
+    lie on a cycle whose couplings are all positive (Theorem 3.7); for every N ≥ 2 this law
+    sums to 1. At a vertex v of degree two with edges e = vx and f = vy, at N = 3 and N = 4,
+    with couplings J ≥ 0, with J_e, J_f > 0 and with a path in G − v from x to y whose couplings
+    are positive, Cov(s_e, s_f) equals the covariance, under the law of the common label (a
+    probability law that charges 0 and 1), of the rates r_c(J_e) and r_c(J_f), and is positive
+    (Corollary 3.8). Apart from the restriction to simple graphs, the statements carry no
+    hypotheses beyond those of the paper's theorems, and the proofs use only Lean's three
+    standard axioms.
+  authors:
+    - "Tejasvi Singh Tomar"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tejasvi Singh Tomar"
+
+classification:
+  arxiv: [math-ph, math.PR]
+  msc2020: [82B20, 60K35, 60E15, 33C55, 68V20]
+
+sources:
+  - title: "Positive correlation of bond energies in the O(3) and O(4) models"
+    authors:
+      - "Tejasvi Singh Tomar"
+    id: "doi:10.5281/zenodo.24652409"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.24652409"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The paper and this formalization have the same author. The DOI is that of version 5 of
+      the paper, a version whose numbering is used here and is the same as in version 4; the concept DOI of
+      all versions is 10.5281/zenodo.24410343. The paper is a preprint and has not been peer
+      reviewed. The paragraph "Formal verification" of its introduction describes these Lean
+      proofs. This repository contains Theorem 1.1, Theorem 1.2(b), Theorem 3.7 and Corollary
+      3.8 for finite simple graphs; Theorems 1.2(a), 1.3 and 1.4 are not proved here.
+  - title: "Fifteen problems in mathematical physics"
+    authors:
+      - "Barry Simon"
+    type: paper
+    location: "Perspectives in Mathematics: Anniversary of Oberwolfach 1984, Birkhäuser, Basel (1984), 423–454"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      The formalized paper cites Problem 5C, among other sources, for the open case N ≥ 3.
+  - title: "General formulation of Griffiths' inequalities"
+    authors:
+      - "Jean Ginibre"
+    type: paper
+    location: "Comm. Math. Phys. 16 (1970), 310–328"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Proves the inequality for N = 2.
+  - title: "Correlation inequalities for multicomponent rotators"
+    authors:
+      - "F. Dunlop"
+    type: paper
+    location: "Comm. Math. Phys. 49 (1976), 247–256"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Correlation inequalities for products of spin components at N = 3 and N = 4. Theorem 3.2
+      of the formalized paper applies them after conditioning on the common vertex of two edges, and at
+      N = 4 it gives the shared-vertex part of Theorem 1.2(b); G2S3/Dunlop.lean proves Theorem
+      3.2 for two edges with a common vertex at N = 3 and N = 4.
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.24641019"
+    relationship: other
+    note: >-
+      Version 3 of the software record of the paper (archive release_N.tar.gz), whose Lean
+      sources are used here: the 80 modules imported by the compared theorems, from the
+      archive's trees lean/G2Kernel_Lb_p13, lean/StripIII_v2, leanfull/s0, leanfull/s1 and
+      leanfull/s3, ported to Lean's module system and built with Lake, with kConc, dConc and
+      CConc moved (bodies unchanged) from G2S0/KData.lean to G2Kernel/Defs.lean, the kConc
+      docstring and two header comments edited, and two other docstrings corrected (README,
+      Provenance).
+  - id: "https://doi.org/10.5281/zenodo.24641021"
+    relationship: other
+    note: >-
+      The separate Lean formalization of Theorem 1.4(ii) of the paper, a formalization that
+      relies on 599 checks evaluated with native_decide; that formalization is not part of this repository.
+
+status:
+  scope: >-
+    Formalized and compared, for finite simple graphs: Theorem 1.1 of the paper, both parts
+    (G2Kernel.cactus_thm_full, G2Kernel.cactus_strict_full); Theorem 1.2(b) (G2S3.thm12b);
+    Theorem 3.7 at N = 3 (G2S3.thm37) and for every N ≥ 2 (G2S3.thm37_all), with the total
+    mass of the law of the common label, which is 1 (G2S3.commonLaw_hasSum); Corollary 3.8
+    (G2S3.cor38_full); and the identification of the law in Corollary 3.8 with the law of the
+    common label under the signed label weight p of Section 2.2 of the paper
+    (G2S3.qLabel_eq_commonLaw). Not formalized: the reduction of parallel edges in Section 3.3
+    of the paper. Not proved or compared here: Theorems 1.2(a), 1.3 and 1.4 of the paper (the import closure
+    contains, uncompared, the record's conditional deductions for Theorem 1.4(ii) and Theorem 6.34
+    from named hypotheses). The sorry
+    counts below cover the project's proofs; Challenge.lean states the eight compared theorems
+    with sorry by design.
+  # 0 outside Challenge.lean, whose eight statements have sorry proofs by design
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: "G2Kernel.cactus_thm_full"
+      file: "G2S1/TopFull.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "G2Kernel.cactus_strict_full"
+      file: "G2S1/TopFull.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "G2S3.thm12b"
+      file: "G2S3/Thm37.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "G2S3.thm37"
+      file: "G2S3/Thm37.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "G2S3.thm37_all"
+      file: "G2S3/Thm37.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "G2S3.commonLaw_hasSum"
+      file: "G2S3/Thm37.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "G2S3.cor38_full"
+      file: "G2S3/Cor38Pos.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "G2S3.qLabel_eq_commonLaw"
+      file: "G2S3/LawP.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Generative AI tools (publicly available models) were used to write this Lean
+        formalization.
+
+fidelity:
+  divergences: >-
+    The statements use Mathlib's SimpleGraph on a type V : Type with Fintype V and
+    DecidableEq V, so they cover finite simple graphs; the paper's graphs may have parallel
+    edges, and its Section 3.3 reduces such graphs to simple graphs; this reduction is not
+    formalized (the paper itself states Theorem 3.7 and Corollary 3.8 for simple graphs).
+    commonLaw, kConc and covW are infinite sums (tsum), which Mathlib sets to 0 for a family
+    that is not summable; the series converge absolutely (Sections 2.1 and 2.2 of the
+    paper), so they take the intended values, but apart from the total mass in
+    commonLaw_hasSum the statements do not assert this summability. omega N is the cone measure of Lebesgue measure on the unit sphere of
+    EuclideanSpace ℝ (Fin N), divided by the cone measure's total mass. A block is a maximal
+    subgraph that has an edge, is connected on its vertices and has no cut vertex; the common
+    cycle of the strict part of Theorem 1.1 is the image of the cycle graph C_n, n ≥ 3, under
+    an injective map along edges of G, and the cycle of the strict part of Theorem 3.7 is a
+    cycle walk of G. A 2-edge cut is defined in the paper's equivalent form (two distinct
+    edges of one component, neither a bridge, such that removing both disconnects that
+    component); the first form in the paper is not formalized. Theorem 3.7 is stated at
+    N = 3, as in the paper, and also for every N ≥ 2. In Corollary 3.8 the law of the common
+    label is qLabel, defined from factorization weights; qLabel_eq_commonLaw proves that qLabel
+    equals the law of the common label under the signed label weight p of Section 2.2 of the
+    paper, the law that Lemma 2.4 uses.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The proofs are checked by Lean's kernel. The only sorry terms are the proofs of the
+    eight theorems in Challenge.lean, and no Lean file of the repository declares an axiom
+    or uses native_decide or implemented_by outside comments; Axioms.lean reports propext,
+    Classical.choice and Quot.sound for each of the eight theorems. On 16 CPUs, lake
+    comparator with comparator.json accepted the solution (nanoda and Lean's kernel;
+    3 min 12 s), and with --paranoid, Lean's paranoid kernel, lean4lean, con-leche and con-ron
+    also accepted it (6 min 50 s). Three negative controls were rejected (README, Negative
+    controls).
+
+alignment:
+  statements:
+    - source: "Theorem 1.1, Cov(s_e, s_f) ≥ 0 for distinct edges, couplings J ≥ 0, on graphs whose blocks are cycles or single edges, for every N ≥ 2"
+      lean: "G2Kernel.cactus_thm_full"
+      module: "G2S1.TopFull"
+      status: proved
+    - source: "Theorem 1.1, the strict inequality for e and f on a common cycle whose couplings are all positive"
+      lean: "G2Kernel.cactus_strict_full"
+      module: "G2S1.TopFull"
+      status: proved
+    - source: "Theorem 1.2(b), N = 4, couplings J ≥ 0, distinct edges sharing a vertex or forming a 2-edge cut"
+      lean: "G2S3.thm12b"
+      module: "G2S3.Thm37"
+      status: proved
+    - source: "Theorem 3.7, N = 3, couplings J ≥ 0"
+      lean: "G2S3.thm37"
+      module: "G2S3.Thm37"
+      status: proved
+    - source: "Theorem 3.7 for every N ≥ 2 (the paper states N = 3), couplings J ≥ 0"
+      lean: "G2S3.thm37_all"
+      module: "G2S3.Thm37"
+      status: proved
+    - source: "Section 2.2 and Lemma 2.4: at a 2-edge cut, the law of the common label has total mass 1 (N ≥ 2, couplings J ≥ 0)"
+      lean: "G2S3.commonLaw_hasSum"
+      module: "G2S3.Thm37"
+      status: proved
+    - source: "Corollary 3.8, N = 3 and N = 4"
+      lean: "G2S3.cor38_full"
+      module: "G2S3.Cor38Pos"
+      status: proved
+    - source: "Corollary 3.8: the law in it is the law of the common label under the signed label weight p (N ≥ 2, any couplings)"
+      lean: "G2S3.qLabel_eq_commonLaw"
+      module: "G2S3.LawP"
+      status: proved

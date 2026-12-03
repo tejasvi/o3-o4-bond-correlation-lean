@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite the paper."
+title: "Positive correlation of bond energies in the O(N) model on finite simple graphs, in Lean"
+authors:
+  - family-names: Tomar
+    given-names: Tejasvi Singh
+    orcid: "https://orcid.org/0000-0003-4668-3639"
+license: Apache-2.0
+repository-code: "https://github.com/tejasvi/o3-o4-bond-correlation-lean"
+preferred-citation:
+  type: article
+  title: "Positive correlation of bond energies in the O(3) and O(4) models"
+  authors:
+    - family-names: Tomar
+      given-names: Tejasvi Singh
+      orcid: "https://orcid.org/0000-0003-4668-3639"
+  doi: 10.5281/zenodo.24410343
+  year: 2026
+  publisher:
+    name: Zenodo

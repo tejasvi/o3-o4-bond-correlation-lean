@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "G2Kernel.cactus_thm_full",
+    "G2Kernel.cactus_strict_full",
+    "G2S3.thm12b",
+    "G2S3.commonLaw_hasSum",
+    "G2S3.thm37",
+    "G2S3.thm37_all",
+    "G2S3.cor38_full",
+    "G2S3.qLabel_eq_commonLaw"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
